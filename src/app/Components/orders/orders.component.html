@@ -1,0 +1,111 @@
+<div class="container mt-5">
+
+    <div class="container mt-5 ">
+        <div *ngIf="CartDatas.length === 0" class="text-center">
+            <i class="fas fa-shopping-cart fa-4x text-muted"></i>
+
+            <p class="text-muted">You have no orders yet.</p>
+            <a routerLink="/products" class="btn btn-success btn-lg ">Continue
+                Shopping</a>
+        </div>
+    </div>
+
+    <div *ngIf="CartDatas.length > 0">
+        <!-- Orders Grid -->
+        <div
+            class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <div class="col-md-3 mb-4"
+                *ngFor="let item of CartDatas; trackBy: trackById">
+                <div class="card h-100 order-card">
+                    <!-- Product Image -->
+                    <div class="card-img-container">
+                        <img
+                            [src]="item.imageurl"
+                            class="card-img-top"
+                            [alt]="'Image of ' + item.name"
+                            loading="lazy" />
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="card-body d-flex flex-column">
+                        <!-- Product Title -->
+                        <h6 class="card-title text-truncate mb-2"
+                            [title]="item.name">
+                            {{ item.name }}
+                        </h6>
+
+                        <!-- Price Section -->
+                        <div class="price-section mb-2">
+                            <span class="h5 text-primary fw-bold">{{ item.price
+                                | currency:'USD':'symbol':'1.0-0' }}</span>
+                        </div>
+
+                        <!-- Total Price -->
+                        <div class="mb-3">
+                            <small class="text-muted">Total: {{ item.total |
+                                currency:'USD':'symbol':'1.0-0' }}</small>
+                        </div>
+
+                        <!-- Quantity Controls -->
+                        <div class="quantity-controls mb-3">
+                            <div
+                                class="d-flex align-items-center justify-content-center">
+                                <button
+                                    class="btn btn-outline-secondary btn-sm me-2"
+                                    (click)="decrementQuantity(item.id)"
+                                    [disabled]="item.quantity <= 1"
+                                    [attr.aria-label]="'Decrease quantity for ' + item.name">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="mx-2 fw-bold">{{ item.quantity
+                                    }}</span>
+                                <button
+                                    class="btn btn-outline-secondary btn-sm me-2"
+                                    (click)="incrementQuantity(item.id)"
+                                    [disabled]="item.quantity >= getProductStock(item.id)"
+                                    [attr.aria-label]="'Increase quantity for ' + item.name">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-auto">
+                            <div class="d-grid gap-2">
+                                <button
+                                    class="btn btn-danger btn-sm"
+                                    (click)="removeFromCart(item.id)"
+                                    [attr.aria-label]="'Remove ' + item.name + ' from orders'">
+                                    <i class="fas fa-trash me-1"></i>Remove
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Summary</h5>
+                        <hr>
+                        <p class="mb-2"><strong>Total Items:</strong> {{
+                            getTotalQuantity() }}</p>
+                        <p class="mb-3"><strong>Total Price:</strong> ${{
+                            TotalPrice }}</p>
+                        <button class="btn btn-warning btn-sm me-2"
+                            (click)="clearCart()">Clear Orders</button>
+                        <button class="btn btn-success">Checkout</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<div style="height: 250px;"></div>

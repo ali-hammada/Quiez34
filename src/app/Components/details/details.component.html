@@ -1,0 +1,108 @@
+<div class="product-details-container">
+    <div class="row">
+        <!-- Product Image Section -->
+        <div class="col-lg-6 col-md-6 col-sm-12 mb-4">
+            <div class="product-image-wrapper">
+                <img [src]="prod?.imageurl" alt="{{ prod?.name }}"
+                    class="product-image img-fluid"
+                    (error)="onImageError($event)">
+                <div class="image-zoom-overlay" *ngIf="prod?.imageurl">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Information Section -->
+        <div class="col-lg-6 col-md-6 col-sm-12">
+            <div class="product-info">
+                <h1 class="product-title">{{ prod!.name || 'Product' }}</h1>
+
+                <div class="product-price-section">
+                    <span class="current-price">${{ prod!.price || 0 }}</span>
+                    <span class="price-currency">USD</span>
+                </div>
+
+                <div class="product-rating mb-3">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <span class="rating-text">(4.0) - 35 reviews</span>
+                </div>
+
+                <div class="product-description mb-4">
+                    <h5>Description</h5>
+                    <p>Experience the premium quality of {{ prod!.name ||
+                        'this product' }}. This
+                        exceptional product combines superior craftsmanship with
+                        modern design, ensuring durability and style that
+                        lasts.</p>
+                </div>
+
+                <div class="product-availability mb-3">
+                    <span class="availability-status"
+                        [class.in-stock]="prod!.quantity > 0"
+                        [class.out-of-stock]="prod!.quantity === 0">
+                        <i class="fas fa-circle"></i>
+                        {{ prod!.quantity > 0 ? 'In Stock' : 'Out of Stock' }}
+                    </span>
+                    <span class="stock-quantity">({{ prod!.quantity }} items
+                        available)</span>
+                </div>
+
+                <div class="quantity-selector mb-4">
+                    <label for="quantity" class="form-label">Quantity:</label>
+                    <div class="quantity-controls">
+                        <button type="button"
+                            class="btn btn-outline-secondary btn-sm"
+                            (click)="decreaseQuantity()"
+                            [disabled]="selectedQuantity <= 1">-</button>
+                        <input type="number" id="quantity"
+                            class="form-control quantity-input"
+                            [(ngModel)]="selectedQuantity" min="1"
+                            [max]="prod?.quantity || 1" readonly>
+                        <button type="button"
+                            class="btn btn-outline-secondary btn-sm"
+                            (click)="increaseQuantity()"
+                            [disabled]="selectedQuantity >= (prod?.quantity || 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button"
+                        class="btn btn-primary btn-lg add-to-cart-btn"
+                        (click)="addToCart()" [disabled]="prod?.quantity === 0">
+                        <i class="fas fa-shopping-cart"></i>
+                        Add to Cart
+                    </button>
+                    <button type="button"
+                        class="btn btn-outline-danger btn-lg wishlist-btn"
+                        (click)="addToWishList()"
+                        [disabled]="isInWishList()">
+                        <i class="fas fa-heart" [class.fas]="isInWishList()"
+                            [class.far]="!isInWishList()"></i>
+                        {{ isInWishList() ? 'In Wishlist' : 'Add to Wishlist' }}
+                    </button>
+                </div>
+
+                <div class="product-meta mt-4">
+                    <div class="meta-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Free shipping on orders over $50</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-undo"></i>
+                        <span>30-day return policy</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>2-year warranty included</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

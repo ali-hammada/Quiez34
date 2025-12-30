@@ -1,0 +1,280 @@
+.product-details-container {
+    padding: 2rem 0;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.product-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: auto;
+    max-width: 400px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.image-zoom-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-image-wrapper:hover .image-zoom-overlay {
+    opacity: 1;
+}
+
+.product-info {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.product-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+    line-height: 1.2;
+}
+
+.product-price-section {
+    margin-bottom: 1.5rem;
+}
+
+.current-price {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #e74c3c;
+}
+
+.price-currency {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    margin-left: 0.25rem;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: #f39c12;
+    margin-right: 0.5rem;
+}
+
+.stars i {
+    margin-right: 2px;
+}
+
+.rating-text {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.product-description h5 {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+.product-description p {
+    color: #5a6c7d;
+    line-height: 1.6;
+}
+
+.product-availability {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.availability-status {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.availability-status.in-stock {
+    color: #27ae60;
+}
+
+.availability-status.out-of-stock {
+    color: #e74c3c;
+}
+
+.availability-status i {
+    margin-right: 0.25rem;
+}
+
+.stock-quantity {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.quantity-selector {
+    margin-bottom: 1.5rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.quantity-controls button {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.quantity-controls button:hover:not(:disabled) {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.quantity-input {
+    width: 60px;
+    text-align: center;
+    margin: 0 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-weight: 600;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.add-to-cart-btn {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.add-to-cart-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.wishlist-btn {
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.wishlist-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.product-meta {
+    border-top: 1px solid #e9ecef;
+    padding-top: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    color: #5a6c7d;
+}
+
+.meta-item i {
+    margin-right: 0.75rem;
+    color: #007bff;
+    width: 20px;
+}
+
+.meta-item span {
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .product-details-container {
+        padding: 1rem 0;
+    }
+
+    .product-image-wrapper,
+    .product-info {
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .product-title {
+        font-size: 2rem;
+    }
+
+    .current-price {
+        font-size: 1.75rem;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .add-to-cart-btn,
+    .wishlist-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-title {
+        font-size: 1.75rem;
+    }
+
+    .product-image-wrapper,
+    .product-info {
+        padding: 1rem;
+    }
+}

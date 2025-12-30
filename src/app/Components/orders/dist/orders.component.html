@@ -1,0 +1,43 @@
+<select class="form-select form-select-lg" [(ngModel)]="SelectedCategories">
+    <option [ngValue]="0">All Categories</option>
+    <option *ngFor="let Category of Categories" [ngValue]="Category.id">
+        {{Category.name}}
+
+    </option>
+</select>
+
+<div class="mt-4 bg-light p-3 rounded">
+    <app-products [receivedCatId]="SelectedCategories"
+        (CartItemsChange)="RecievedCartData($event)"
+        (onTotalPriceChange)="CalculateTotalPriceChanging($event)">
+    </app-products>
+</div>
+<div class="mt-4">
+    <h2>Cart : </h2>
+    <div
+        *ngFor="let item of CartDatas  ">
+        <p> {{item.name}} :-
+            {{item.quantity}} * {{item.price}}
+            = Total Price : {{item.total | currency :"USD" }}
+        </p>
+
+    </div>
+</div>
+
+<h1 class="mt-4">Total Price: {{ RecievedTotalPrice | currency:'USD' }}</h1>
+
+<input type="text" class="form-control" placeholder="please enter your ID"
+    [(ngModel)]="id" />
+<p *ngIf="id">
+    Birth Day Is:
+    {{ id.toString()| egyID | date:'dd/MM/yyyy' }}
+</p>
+<br />
+<div>
+    <input type="text" class="form-control" placeholder="Enter the ID Card "
+        [(ngModel)]="CardId" />
+    <p *ngIf="CardId">
+        Card Digits Is :
+        {{CardId.toString()|creditCardId }}
+    </p>
+</div>

@@ -1,0 +1,38 @@
+/* Footer styling */
+
+.footer-link-list li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-link-list a:hover {
+  color: #28a745 !important;
+  transition: color 0.3s ease;
+}
+
+.footer-icons .list-inline-item {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  margin-right: 0.5rem;
+}
+
+.footer-icons .list-inline-item:hover {
+  background-color: #28a745;
+  border-color: #28a745 !important;
+  transition: all 0.3s ease;
+}
+
+.footer-icons .list-inline-item a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.input-group-text.btn-success {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.input-group-text.btn-success:hover {
+  background-color: #218838 !important;
+}

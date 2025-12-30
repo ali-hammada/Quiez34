@@ -1,0 +1,199 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container-fluid px-4">
+        <!-- Logo -->
+        <a class="navbar-brand text-success fw-bold fs-1" routerLink="/Home">
+            Zay
+        </a>
+
+        <!-- Mobile Toggle Button -->
+        <button class="navbar-toggler border-0" type="button"
+            (click)="isMenuCollapsed = !isMenuCollapsed"
+            aria-controls="navbarNav" [attr.aria-expanded]="!isMenuCollapsed"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Cart Icon (Always Visible) -->
+        <a class="nav-link position-relative me-3 cart-icon-link d-lg-none"
+            routerLink="/cart">
+            <i class="fas fa-shopping-cart fa-lg text-green cart-icon"> </i>
+            <span class="badge bg-success text-green cart-badge">{{
+                cartItemCount }}</span>
+        </a>
+
+        <!-- Navbar Content -->
+        <div class="collapse navbar-collapse d-flex justify-content-between"
+            id="navbarNav"
+            [class.show]="!isMenuCollapsed">
+            <!-- Navigation Links on the left -->
+            <ul class="navbar-nav mb-3 mb-lg-0 me-4" id="NavItems">
+                <li class="nav-item">
+                    <a class="nav-link fw-bolder fs-5" routerLink="/Home"
+                        routerLinkActive="active"
+                        [routerLinkActiveOptions]="{exact: true}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bolder fs-5" routerLink="/about"
+                        routerLinkActive="active">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bolder fs-5"
+                        routerLink="/products"
+                        routerLinkActive="active">Shop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link fw-bolder fs-5" routerLink="/contact"
+                        routerLinkActive="active">Contact</a>
+                </li>
+            </ul>
+
+            <!-- Right Side Icons -->
+            <div class="d-flex align-items-center ms-auto">
+                <!-- Search Input and Button (Desktop) -->
+                <form class="d-none d-lg-flex me-4 search-form"
+                    (ngSubmit)="searchProducts()">
+                    <div class="input-group search-input-group">
+                        <input type="text" class="form-control search-input"
+                            placeholder="Search products..."
+                            [(ngModel)]="searchTerm" name="searchTerm"
+                            autocomplete="off">
+                        <button class="btn btn-outline-success search-btn"
+                            type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Account Dropdown (Desktop) -->
+                <div class="dropdown d-none d-lg-block me-3"
+                    *ngIf="!currentUser" ngbDropdown>
+                    <button
+                        class="btn btn-link nav-link dropdown-toggle fw-semibold p-0"
+                        type="button" ngbDropdownToggle>
+                        Account
+                    </button>
+                    <div class="dropdown-menu" ngbDropdownMenu>
+                        <button class="dropdown-item" routerLink="/login">Log
+                            In</button>
+                        <button class="dropdown-item" routerLink="/sign-up">Sign
+                            Up</button>
+                    </div>
+                </div>
+
+                <!-- Search Icon (Desktop) - Now opens modal for advanced search -->
+                <a class="nav-link me-3 d-none d-lg-block" href="#"
+                    (click)="openSearchModal()">
+                </a>
+
+                <!-- Wishlist Icon (Desktop) -->
+                <a
+                    class="nav-link position-relative me-3 wishlist-icon-link d-none d-lg-block"
+                    routerLink="/wish-list">
+                    <i
+                        class="fas fa-heart fa-2x text-danger wishlist-icon"></i>
+                    <span class="badge bg-danger text-white wishlist-badge">{{
+                        wishListItemCount }}</span>
+                </a>
+
+                <!-- Cart Icon (Desktop) -->
+                <a
+                    class="nav-link position-relative me-3 cart-icon-link d-none d-lg-block"
+                    routerLink="/cart">
+                    <i
+                        class="fas fa-shopping-cart fa-2x text-green cart-icon"></i>
+                    <span class="badge bg-success text-white cart-badge">{{
+                        cartItemCount }}</span>
+                </a>
+
+                <!-- User Icon -->
+                <div class="dropdown" *ngIf="!currentUser">
+                    <a class="nav-link" routerLink="/login">
+                        <i class="fas fa-user fa-lg text-dark"></i>
+                    </a>
+                </div>
+                <div ngbDropdown #userDropdown="ngbDropdown" *ngIf="currentUser"
+                    [autoClose]="false"
+                    (mouseenter)="onDropdownMouseEnter()"
+                    (mouseleave)="onDropdownMouseLeave()">
+                    <button
+                        class="btn btn-link nav-link p-0 user-dropdown-toggle"
+                        type="button" ngbDropdownToggle id="userDropdown">
+                        <div class="user-avatar">
+                            <span class="user-initial">{{
+                                getUserInitials(currentUser.name) }}</span>
+                        </div>
+                        <span class="user-name ms-2 d-none d-md-inline">{{
+                            currentUser.name }}</span>
+                    </button>
+                    <div ngbDropdownMenu
+                        class="dropdown-menu dropdown-menu-end user-dropdown-menu"
+                        aria-labelledby="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="user-info">
+                                <div class="user-avatar-large">
+                                    <span class="user-initial-large">{{
+                                        getUserInitials(currentUser.name)
+                                        }}</span>
+                                </div>
+                                <div class="user-details">
+                                    <div class="fw-bold">{{ currentUser.name
+                                        }}</div>
+                                    <small class="text-muted">{{
+                                        currentUser.email }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <button ngbDropdownItem routerLink="/order"
+                            class="dropdown-item-custom">
+                            <i class="fas fa-shopping-bag me-2"></i>My Orders
+                        </button>
+                        <button ngbDropdownItem routerLink="/wish-list"
+                            class="dropdown-item-custom">
+                            <i class="fas fa-heart me-2"></i>Wishlist
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button ngbDropdownItem (click)="logout()"
+                            class="dropdown-item-custom logout-item">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="d-lg-none mt-2">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search...">
+                <button class="btn btn-outline-success" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Search Modal -->
+<div class="modal fade" id="searchModal" tabindex="-1"
+    aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="searchModalLabel">Search
+                    Products</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <input type="text" class="form-control"
+                        placeholder="Search...">
+                    <button class="btn btn-success" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

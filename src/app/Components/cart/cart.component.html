@@ -1,0 +1,107 @@
+<div class="container mt-5">
+    <div>
+        <div *ngIf="cartItems.length === 0" class="empty-cart text-center">
+            <div class="empty-cart-icon mb-3">
+                <i class="fas fa-shopping-cart fa-4x text-muted"></i>
+            </div>
+            <h4 class="text-muted mb-3">Your cart is empty</h4>
+            <p class="text-muted mb-4">Looks like you haven't added anything to
+                your
+                cart yet.</p>
+
+            <a routerLink="/products" class="btn btn-success btn-lg">Start
+                Shopping</a>
+            <div style="height: 350px;"></div>
+
+        </div>
+    </div>
+
+    <div *ngIf="cartItems.length > 0">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let item of cartItems">
+                                        <td>
+                                            <div
+                                                class="d-flex align-items-center">
+                                                <img [src]="item.imageurl"
+                                                    alt="{{ item.name }}"
+                                                    class="product-image me-3"
+                                                    style="width: 50px; height: 50px; object-fit: cover;">
+                                                <span>{{ item.name }}</span>
+                                            </div>
+                                        </td>
+                                        <td>${{ item.price }}</td>
+                                        <td>
+                                            <div
+                                                class="quantity-controls d-flex align-items-center">
+                                                <button
+                                                    class="btn btn-outline-secondary btn-sm me-1"
+                                                    (click)="decrementQuantity(item)"
+                                                    [disabled]="item.quantity <= 1">-</button>
+                                                <span class="mx-2">{{
+                                                    item.quantity }}</span>
+                                                <button
+                                                    class="btn btn-outline-secondary btn-sm ms-1"
+                                                    (click)="incrementQuantity(item)"
+                                                    [disabled]="item.quantity >= getMaxQuantity(item.id)">+</button>
+                                            </div>
+                                        </td>
+                                        <td>${{ item.total }}</td>
+                                        <td>
+                                            <button
+                                                class="btn btn-danger btn-sm"
+                                                (click)="confirmRemoveItem(item.id)">
+                                                <i class="fas fa-trash"></i>
+                                                Remove
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Cart Summary</h5>
+                        <hr>
+                        <p class="mb-2"><strong>Total Items:</strong> {{
+                            totalQuantity }}</p>
+                        <p class="mb-3"><strong>Total Price:</strong> ${{
+                            totalPrice }}</p>
+                        <a routerLink="/products"
+                            class="btn btn-outline-primary btn-sm me-2 mb-2">Continue
+                            Shopping</a>
+                        <button class="btn btn-warning btn-sm me-2 mb-2"
+                            (click)="confirmClearCart()"
+                            [disabled]="isLoading">Clear Cart</button>
+                        <button class="btn btn-success btn-lg w-100"
+                            [disabled]="isLoading">Proceed to Checkout</button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <div style="height: 350px;"></div>
+
+    </div>
+</div>
