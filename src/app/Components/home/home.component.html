@@ -1,50 +1,238 @@
-<!-- Hero Banner -->
-<section class="bg-success py-5">
-    <div class="container">
-        <div class="row align-items-center py-5">
-            <div class="col-md-8 text-white">
-                <h1>Welcome to Zay Shop</h1>
-                <p>
-                    Discover amazing products at unbeatable prices. From
-                    electronics to fashion,
-                    we have everything you need to enhance your lifestyle.
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6 text-white hero-text">
+                <span class="hero-badge">Welcome to EShop</span>
+                <h1 class="hero-title">Discover Amazing Products at Unbeatable Prices</h1>
+                <p class="hero-description">
+                    From electronics to fashion, we have everything you need to enhance your lifestyle. Shop with confidence and enjoy premium quality products.
                 </p>
-                <a href="/products" class="btn btn-light btn-lg">Shop Now</a>
+                <div class="hero-buttons">
+                    <a routerLink="/products" class="btn btn-primary btn-lg me-3">
+                        Shop Now
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    <a routerLink="/about" class="btn btn-outline-light btn-lg">
+                        Learn More
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10K+</span>
+                        <span class="stat-label">Products</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="hero-image-container">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=600&fit=crop" alt="Shopping" class="hero-image">
+                    </div>
+                    <div class="floating-card floating-card-1">
+                        <i class="fas fa-truck"></i>
+                        <span>Free Shipping</span>
+                    </div>
+                    <div class="floating-card floating-card-2">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Secure Payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="categories-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Browse Categories</span>
+            <h2 class="section-title">Shop by Category</h2>
+            <p class="section-description">Find exactly what you are looking for from our wide range of categories</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-2" *ngFor="let category of categories">
+                <div class="category-card text-center">
+                    <div class="category-icon">
+                        <i [class]="category.icon"></i>
+                    </div>
+                    <h5 class="category-name">{{category.name}}</h5>
+                    <span class="category-count">{{category.count}} Items</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-products-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Featured Products</span>
+            <h2 class="section-title">Most Popular Items</h2>
+            <p class="section-description">Check out our most popular products that customers love</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-sm-6 col-lg-3" *ngFor="let product of featuredProducts">
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img [src]="product.imageurl" [alt]="product.name" class="product-image">
+                        <div class="product-overlay">
+                            <a [routerLink]="['/details', product.id]" class="btn btn-light btn-sm">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <button class="btn btn-light btn-sm" (click)="addToWishlist(product)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <span class="product-badge" *ngIf="product.quantity < 5">Low Stock</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">{{getCategoryName(product.CatId)}}</span>
+                        <h5 class="product-name">{{product.name}}</h5>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.0)</span>
+                        </div>
+                        <div class="product-price-row">
+                            <span class="product-price">{{product.price | currency:'USD'}}</span>
+                            <button class="btn btn-add-cart" (click)="addToCart(product)">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <a routerLink="/products" class="btn btn-outline-primary btn-lg">
+                View All Products
+                <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="features-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Why Choose Us</span>
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-description">We provide exceptional services to ensure your shopping experience is seamless</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h4 class="feature-title">Fast Delivery</h4>
+                    <p class="feature-description">Quick and reliable shipping to your doorstep within 2-3 business days</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h4 class="feature-title">Easy Returns</h4>
+                    <p class="feature-description">Hassle-free returns within 30 days of purchase with full refund</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h4 class="feature-title">Best Prices</h4>
+                    <p class="feature-description">Competitive pricing on all products with exclusive deals daily</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="feature-title">24/7 Support</h4>
+                    <p class="feature-description">Round-the-clock customer support ready to help you anytime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials-section py-5 bg-light">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Testimonials</span>
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-description">Real feedback from our valued customers</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Amazing products and fast delivery. I have been shopping here for months and never disappointed."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AH</div>
+                        <div class="author-info">
+                            <span class="author-name">Ahmed Hassan</span>
+                            <span class="author-title">Verified Buyer</span>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="col-md-4">
-                <img src="assets/img/0.png" alt="Hero Logo"
-                    class="img-fluid"
-                    style="max-width: 350px;">
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Featured Products -->
-<section class="container py-5 featured-products">
-    <div class="row text-center pt-5 pb-3">
-        <div class="col-lg-6 m-auto">
-            <h1 class="h1">Featured Products</h1>
-            <p>
-                Check out our most popular items that customers love.
-            </p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-12">
-            <div class="row">
-                <div class="col-md-3 mb-4"
-                    *ngFor="let product of featuredProducts">
-                    <div class="card h-100">
-                        <div class="card-img-container">
-                            <img [src]="product.imageurl" class="card-img-top"
-                                alt="{{product.name}}">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Excellent customer service and high quality products. Highly recommended for everyone."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <span class="author-name">Sara Mohamed</span>
+                            <span class="author-title">Verified Buyer</span>
                         </div>
-                        <div class="card-body">
-                            <h5 class="card-title">{{product.name}}</h5>
-                            <p class="card-text"> {{product.price}} USD</p>
-                            <a [routerLink]="['/details', product.id]"
-                                class="btn btn-success">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Great prices and wide selection of products. The return process was smooth and easy."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MY</div>
+                        <div class="author-info">
+                            <span class="author-name">Mahmoud Youssef</span>
+                            <span class="author-title">Verified Buyer</span>
                         </div>
                     </div>
                 </div>
@@ -53,94 +241,49 @@
     </div>
 </section>
 
-<!-- Services -->
-<section class="container py-5">
-    <div class="row text-center pt-5 pb-3">
-        <div class="col-lg-6 m-auto">
-            <h1 class="h1">Our Services</h1>
-            <p>
-                We provide exceptional services to ensure your shopping
-                experience is seamless.
-            </p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-6 col-lg-3 pb-5">
-            <div class="h-100 py-5 services-icon-wap shadow">
-                <div class="h1 text-success text-center"><i
-                        class="fa fa-truck fa-lg"></i></div>
-                <h2 class="h5 mt-4 text-center">Fast Delivery</h2>
-                <p class="text-center">Quick and reliable shipping to your
-                    doorstep.</p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3 pb-5">
-            <div class="h-100 py-5 services-icon-wap shadow">
-                <div class="h1 text-success text-center"><i
-                        class="fas fa-exchange-alt"></i></div>
-                <h2 class="h5 mt-4 text-center">Easy Returns</h2>
-                <p class="text-center">Hassle-free returns within 30 days.</p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3 pb-5">
-            <div class="h-100 py-5 services-icon-wap shadow">
-                <div class="h1 text-success text-center"><i
-                        class="fa fa-percent"></i></div>
-                <h2 class="h5 mt-4 text-center">Best Prices</h2>
-                <p class="text-center">Competitive pricing on all products.</p>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3 pb-5">
-            <div class="h-100 py-5 services-icon-wap shadow">
-                <div class="h1 text-success text-center"><i
-                        class="fa fa-user"></i></div>
-                <h2 class="h5 mt-4 text-center">24/7 Support</h2>
-                <p class="text-center">Round-the-clock customer support.</p>
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-wrapper">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="cta-title">Ready to Start Shopping?</h2>
+                    <p class="cta-description">Join thousands of satisfied customers and discover amazing products today.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a routerLink="/sign-up" class="btn btn-light btn-lg">
+                        Create Account
+                        <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Brands -->
-<section class="bg-light py-5">
-    <div class="container my-4">
-        <div class="row text-center py-3">
-            <div class="col-lg-6 m-auto">
-                <h1 class="h1">Our Brands</h1>
-                <p>
-                    We partner with top brands to bring you quality products.
-                </p>
+<section class="brands-section py-5">
+    <div class="container">
+        <div class="section-header text-center mb-4">
+            <span class="section-badge">Trusted Partners</span>
+            <h2 class="section-title">Our Brands</h2>
+        </div>
+        <div class="brands-wrapper">
+            <div class="brand-item">
+                <span class="brand-name">APPLE</span>
             </div>
-            <div class="col-lg-9 m-auto">
-                <div class="row d-flex flex-row">
-                    <div class="col">
-                        <div class="row">
-                            <div class="col-3 p-md-5">
-                                <img class="img-fluid brand-img"
-                                    src="assets/img/0.png"
-                                    alt="Brand Logo">
-                            </div>
-                            <div class="col-3 p-md-5">
-                                <img class="img-fluid brand-img"
-                                    src="assets/img/1.png"
-                                    alt="Brand Logo">
-                            </div>
-                            <div class="col-3 p-md-5">
-                                <img class="img-fluid brand-img"
-                                    src="assets/img/2.png"
-                                    alt="Brand Logo">
-                            </div>
-                            <div class="col-3 p-md-5">
-                                <img class="img-fluid brand-img"
-                                    src="assets/img/3.png"
-                                    alt="Brand Logo">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="brand-item">
+                <span class="brand-name">SAMSUNG</span>
+            </div>
+            <div class="brand-item">
+                <span class="brand-name">DELL</span>
+            </div>
+            <div class="brand-item">
+                <span class="brand-name">SONY</span>
+            </div>
+            <div class="brand-item">
+                <span class="brand-name">CANON</span>
+            </div>
+            <div class="brand-item">
+                <span class="brand-name">HP</span>
             </div>
         </div>
     </div>
